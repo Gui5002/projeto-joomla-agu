@@ -1,0 +1,13 @@
+<?php
+defined('_JEXEC') or die;
+return array (
+  'PLG_FIELDS_LIST' => 'Campos - Lista',
+  'PLG_FIELDS_LIST_LABEL' => 'Lista (%s)',
+  'PLG_FIELDS_LIST_PARAMS_HEADER_DESC' => 'Adiciona uma sequência (\'string\') sem valor no topo da lista suspensa, por exemplo, "_QQ_" - Selecionar artigo - "_QQ_".',
+  'PLG_FIELDS_LIST_PARAMS_HEADER_LABEL' => 'Cabeçalho',
+  'PLG_FIELDS_LIST_PARAMS_MULTIPLE_LABEL' => 'Múltiplo',
+  'PLG_FIELDS_LIST_PARAMS_OPTIONS_LABEL' => 'Listar Valores',
+  'PLG_FIELDS_LIST_PARAMS_OPTIONS_NAME_LABEL' => 'Texto',
+  'PLG_FIELDS_LIST_PARAMS_OPTIONS_VALUE_LABEL' => 'Valor',
+  'PLG_FIELDS_LIST_XML_DESCRIPTION' => 'Este plugin permite criar novos campos do tipo \'Lista\' nas extensões onde os campos personalizados estejam implementados.',
+);
