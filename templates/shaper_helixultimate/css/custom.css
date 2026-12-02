@@ -1,121 +1,529 @@
-/* ================= ESAGU BLOG LAYOUT ================= */
-.esagu-news-page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px 15px;
+/* Reduzir o espaçamento verde do topo da página (padrão era 100px) */
+body.blog-estilizado #sp-main-body {
+    padding-top: 30px !important; 
 }
 
-/* Barra de Busca */
-.esagu-search-box {
-  display: flex !important;
-  max-width: 650px;
-  margin: 0 auto 35px auto;
-  border: 1.5px solid #1a355b;
-  border-radius: 50px;
-  overflow: hidden;
-  background: #ffffff;
+/* ================= 1. BARRA DE PESQUISA NATIVA DO JOOMLA ================= */
+
+/* Container geral para centralizar o módulo e limitar a largura */
+form.mod-finder {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 2.5rem auto;
 }
 
-.esagu-search-box input {
-  flex: 1;
-  border: none !important;
-  outline: none !important;
-  padding: 10px 22px;
-  font-size: 15px;
-  background: transparent;
+/* O Container "Pill Box" */
+form.mod-finder .mod-finder__search.input-group {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border: 2.5px solid #1a314c !important;
+    border-radius: 50px !important;
+    padding: 4px 6px;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s ease;
 }
 
-.esagu-search-box button {
-  background: #1a355b !important;
-  color: #ffffff !important;
-  border: none !important;
-  padding: 10px 28px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
+form.mod-finder .mod-finder__search.input-group:focus-within {
+    border-color: #1a314c !important;
+    box-shadow: 0 0 0 4px rgba(26, 49, 76, 0.12) !important;
 }
 
-/* Lista e Card Horizontal */
-.esagu-news-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* CORREÇÃO: display block para não quebrar a lista de autocomplete */
+form.mod-finder .mod-finder__search.input-group .awesomplete {
+    flex: 1;
+    position: relative;
+    display: block !important; 
 }
 
-.esagu-card-row {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: stretch !important;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-/* Trava absoluta da imagem para impedir expansão */
-.esagu-card-media {
-  width: 220px !important;
-  min-width: 220px !important;
-  max-width: 220px !important;
-  height: 140px !important;
-  flex-shrink: 0 !important;
-  overflow: hidden;
-  background: #f8fafc;
-}
-
-.esagu-card-media a,
-.esagu-card-media img {
-  width: 100% !important;
-  height: 100% !important;
-  max-height: 140px !important;
-  display: block;
-  object-fit: cover !important;
-}
-
-/* Conteúdo de Texto */
-.esagu-card-content {
-  flex: 1;
-  padding: 18px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.esagu-card-title {
-  margin: 0 0 10px 0 !important;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.esagu-card-title a {
-  color: #1a355b !important;
-  text-decoration: none;
-}
-
-.esagu-card-title a:hover {
-  color: #0b5ed7 !important;
-}
-
-.esagu-card-meta {
-  font-size: 0.85rem;
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Responsivo para celular */
-@media (max-width: 767px) {
-  .esagu-card-row {
-    flex-direction: column !important;
-  }
-  .esagu-card-media {
+/* O Campo de Texto (Input) */
+form.mod-finder .mod-finder__search.input-group input.js-finder-search-query {
     width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    height: 180px !important;
-  }
+    height: 46px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 16px 0 20px !important;
+    font-size: 1rem !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+    border-radius: 50px !important;
+    box-sizing: border-box !important;
 }
+
+/* O Botão de Pesquisa */
+form.mod-finder .mod-finder__search.input-group button.btn-primary {
+    background: transparent !important;
+    color: #1a314c !important;
+    border: none !important;
+    padding: 0 20px 0 8px !important;
+    height: 46px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    box-shadow: none !important;
+}
+
+form.mod-finder .mod-finder__search.input-group button.btn-primary:hover {
+    color: #0b5ed7 !important;
+    background: transparent !important;
+}
+
+/* ================= 1.1 ESTILIZAÇÃO DA CAIXA DE SUGESTÕES (AUTOCOMPLETE) ================= */
+
+/* Caixa flutuante para os resultados */
+form.mod-finder .awesomplete ul {
+    position: absolute !important;
+    top: 100% !important;
+    left: 10px !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+    margin-top: 12px !important;
+    padding: 8px 0 !important;
+    list-style: none !important;
+    width: calc(100% - 20px) !important;
+}
+
+form.mod-finder .awesomplete ul[hidden] {
+    display: none !important;
+}
+
+/* Itens da lista de sugestões */
+form.mod-finder .awesomplete li {
+    padding: 10px 20px !important;
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    color: #334155 !important;
+    transition: background 0.2s ease;
+}
+
+/* Efeito ao passar o rato ou navegar com as setas nas sugestões */
+form.mod-finder .awesomplete li:hover,
+form.mod-finder .awesomplete li[aria-selected="true"] {
+    background: #f8fafc !important;
+    color: #1a314c !important;
+}
+
+/* Marcação do texto digitado dentro da sugestão */
+form.mod-finder .awesomplete mark {
+    background: rgba(26, 49, 76, 0.1) !important;
+    color: #1a314c !important;
+    font-weight: 700 !important;
+    padding: 0 2px !important;
+    border-radius: 3px;
+}
+
+
+
+/* ================= ESTRUTURA PRINCIPAL ================= */
+/* Aplicamos a margem superior apenas à lista de artigos, protegendo o cabeçalho/body */
+.blog-estilizado .article-list {
+    margin-top: 3.5rem !important; 
+}
+
+/* ================= 1. BARRA DE BUSCA E FILTROS ================= */
+.blog-estilizado .esagu-search-container {
+    max-width: 960px;
+    margin: 0 auto 1.25rem auto;
+}
+
+.blog-estilizado .esagu-search-pill-box {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border: 2.5px solid #1a314c;
+    border-radius: 50px !important;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.blog-estilizado .esagu-search-pill-box:focus-within {
+    border-color: #1a314c;
+    box-shadow: 0 0 0 4px rgba(26, 49, 76, 0.12);
+}
+
+.blog-estilizado .esagu-search-pill-box input {
+    width: 100% !important;
+    height: 46px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 16px 0 20px !important;
+    font-size: 1rem !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+}
+
+.blog-estilizado .esagu-search-pill-box button {
+    background: transparent;
+    border: none;
+    padding: 0 16px 0 8px;
+    color: #1a314c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* Filtros em Pílula */
+.blog-estilizado .esagu-filter-pill-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 2.25rem !important;
+}
+
+.blog-estilizado .esagu-pill-item {
+    width: auto !important;
+    max-width: 100%;
+    min-width: 105px;
+    height: 38px !important;
+    padding: 0 26px 0 14px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #1a314c !important;
+    background-color: #ffffff !important;
+    color: #1a314c !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    outline: none !important;
+    appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231a314c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+}
+
+.blog-estilizado .esagu-pill-clear {
+    height: 38px !important;
+    padding: 0 18px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid #dbe2ea !important;
+    background-color: #f1f5f9 !important;
+    color: #1a314c !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+
+/* ================= 2. GRID E CARTÕES ================= */
+
+/* Força a grelha de cartões e o espaçamento */
+.blog-estilizado .article-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    gap: 25px !important;
+}
+
+/* "Destrói" as linhas e colunas nativas do Bootstrap do Joomla */
+.blog-estilizado .article-list .row,
+.blog-estilizado .article-list [class*="col-"] {
+    display: contents !important; 
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* O Cartão Principal */
+.blog-estilizado .article {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1px solid #eef2f6 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    padding: 0 !important; /* Zero padding para a imagem poder colar aos bordos */
+    margin: 0 !important;
+    overflow: hidden !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+}
+
+.blog-estilizado .article:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 14px 28px rgba(0, 43, 91, 0.10) !important;
+}
+
+/* Imagem de Destaque (Colada aos bordos) */
+.blog-estilizado .article-intro-image {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #0b1f3a !important;
+    overflow: hidden !important;
+    display: block !important;
+}
+
+.blog-estilizado .article-intro-image a {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.blog-estilizado .article-intro-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    transition: transform 0.35s ease !important;
+}
+
+.blog-estilizado .article:hover .article-intro-image img {
+    transform: scale(1.04) !important;
+}
+
+
+/* ================= 3. CONTEÚDO DO CARTÃO ================= */
+
+/* Corpo de Texto (Onde o padding é realmente aplicado) */
+.blog-estilizado .article-body {
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+    gap: 12px !important;
+}
+
+/* Reordenar os elementos com Flexbox para o visual Moodle */
+.blog-estilizado .article-header {
+    order: 1 !important;
+    margin: 0 !important;
+}
+
+.blog-estilizado .article-header h2 {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+}
+
+.blog-estilizado .article-header h2 a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+}
+
+/* Resumo (Limitado a 3 linhas com reticências) */
+.blog-estilizado .article-introtext {
+    order: 2 !important;
+    margin: 0 !important;
+    font-size: 0.85rem !important;
+    color: #64748b !important;
+    line-height: 1.5 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.blog-estilizado .article-introtext p {
+    margin: 0 !important;
+}
+
+/* Meta Dados (Empurrados para o fundo do cartão com linha separadora) */
+.blog-estilizado .article-info {
+    order: 3 !important;
+    margin: auto 0 0 0 !important;
+    padding: 15px 0 0 0 !important;
+    border-top: 1px solid #eef2f6 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    font-size: 0.75rem !important;
+    color: #8c9ba5 !important;
+    font-weight: 500 !important;
+}
+
+.blog-estilizado .article-info a {
+    color: #64748b !important;
+    text-decoration: none !important;
+}
+
+/* Ocultar elementos desnecessários ou duplicados */
+.blog-estilizado .tags,
+.blog-estilizado .readmore {
+    display: none !important;
+}
+/* ================= 4. PAGINAÇÃO ================= */
+
+/* Contentor da Paginação */
+.blog-estilizado .pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: 2.5rem !important;
+    margin-bottom: 2rem !important;
+    flex-wrap: wrap !important;
+    list-style: none;
+    padding: 0;
+}
+
+/* Botões da Paginação */
+.blog-estilizado .pagination .page-item .page-link {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    cursor: pointer;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none;
+}
+
+/* Estado Ativo da Paginação */
+.blog-estilizado .pagination .page-item.active .page-link {
+    background: #1a314c !important;
+    border-color: #1a314c !important;
+    color: #ffffff !important;
+}
+
+/* Desativar botões ocultos e "dots" nativos do Joomla */
+.blog-estilizado .pagination .page-item.disabled .page-link {
+    background-color: #f8fafc !important;
+    color: #cbd5e1 !important;
+    border-color: #e2e8f0 !important;
+}
+
+
+
+
+  .esagu-hero-banner {
+
+    position: relative;
+
+    width: 100vw;
+
+    margin-left: calc(-50vw + 50%);
+
+    background: linear-gradient(135deg, rgba(0, 43, 73, 0.72) 0%, rgba(0, 26, 44, 0.75) 80%), url('/esagu/images/slide_2.jpg') center/cover no-repeat;
+
+    color: #ffffff;
+
+    padding: 70px 20px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+  }
+
+
+
+  .esagu-hero-content {
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+  }
+
+
+
+  .esagu-hero-tag {
+
+    display: inline-block;
+
+    background-color: rgba(255, 255, 255, 0.15);
+
+    color: #63b3ed;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+
+    padding: 6px 16px;
+
+    border-radius: 20px;
+
+    margin-bottom: 20px;
+
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;   
+
+  }
+
+
+
+  .esagu-hero-title {
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    margin-bottom: 20px;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  }
+
+
+
+  .esagu-hero-description {
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    color: #cbd5e1;
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+  }
+
+
+
+  @media (max-width: 768px) {
+
+    .esagu-hero-banner {
+
+      padding: 45px 15px;
+
+    }
+
+    .esagu-hero-title {
+
+      font-size: 26px;
+
+    }
+
+    .esagu-hero-description {
+
+      font-size: 15px;
+
+    }
+
+  }
+
+
+
